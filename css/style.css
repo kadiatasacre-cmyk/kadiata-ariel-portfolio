@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Feuille de style principale - Portfolio KADIATA KOUMBA Ariel Sacré
+   ========================================================================== */
+
+/* Variables CSS déclarées dans :root */
+:root {
+    --couleur-primaire: #1e3a5f;      /* Bleu-gris profond élégant */
+    --couleur-secondaire: #2b6cb0;    /* Bleu dynamique pour accents et liens */
+    --couleur-fond: #f4f6f9;          /* Fond clair apaisant */
+    --couleur-surface: #ffffff;       /* Fond des cartes et sections */
+    --couleur-texte: #1f2937;         /* Texte principal lisible */
+    --couleur-texte-leger: #4b5563;   /* Texte secondaire */
+    --couleur-bordure: #d1d5db;       /* Bordures discrètes */
+    --rayon-bordure: 10px;
+    --transition-fluide: all 0.3s ease;
+}
+
+/* Réinitialisation légère et typographie */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--couleur-secondaire);
+    text-decoration: none;
+    transition: var(--transition-fluide);
+}
+
+/* ==========================================================================
+   En-tête et navigation (Flexbox)
+   ========================================================================== */
+header {
+    background-color: var(--couleur-primaire);
+    color: var(--couleur-surface);
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.conteneur-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-family: cursive;
+    letter-spacing: 0.5px;
+    color: var(--couleur-surface);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: var(--couleur-surface);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: var(--transition-fluide);
+}
+
+nav a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Page active */
+nav a.actif {
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-surface);
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+   Contenu principal et sections communes
+   ========================================================================== */
+main {
+    flex: 1;
+    max-width: 1100px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--couleur-primaire);
+    margin-bottom: 1.25rem;
+}
+
+h2 {
+    font-size: 1.4rem;
+    color: var(--couleur-primaire);
+    margin-bottom: 1rem;
+}
+
+.bouton {
+    display: inline-block;
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-surface);
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fluide);
+}
+
+.bouton:hover {
+    background-color: var(--couleur-primaire);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Page Accueil (index.html)
+   ========================================================================== */
+.presentation {
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon-bordure);
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.photo-profil {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--couleur-secondaire);
+    flex-shrink: 0;
+}
+
+.accroche {
+    color: var(--couleur-texte-leger);
+    margin-bottom: 1.25rem;
+    max-width: 650px;
+}
+
+.savoir-faire {
+    margin-bottom: 1rem;
+}
+
+/* Grille de 3 cartes */
+.grille-cartes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.carte {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon-bordure);
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: var(--transition-fluide);
+}
+
+.carte:hover {
+    transform: translateY(-5px);
+    border-color: var(--couleur-secondaire);
+    box-shadow: 0 8px 18px rgba(30, 58, 95, 0.12);
+}
+
+.carte .icone {
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.carte h3 {
+    color: var(--couleur-primaire);
+    margin-bottom: 0.5rem;
+}
+
+.carte p {
+    color: var(--couleur-texte-leger);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Page Parcours (parcours.html)
+   ========================================================================== */
+.section-parcours,
+.section-competences,
+.section-interets {
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon-bordure);
+    padding: 1.75rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+th {
+    background-color: var(--couleur-primaire);
+    color: var(--couleur-surface);
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: var(--couleur-fond);
+}
+
+.liste-competences {
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+}
+
+.liste-competences li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.liste-competences label {
+    font-weight: 600;
+    color: var(--couleur-texte);
+}
+
+progress {
+    width: 100%;
+    height: 14px;
+    border-radius: 999px;
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+progress::-webkit-progress-bar {
+    background-color: #e5e7eb;
+    border-radius: 999px;
+}
+
+progress::-webkit-progress-value {
+    background-color: var(--couleur-secondaire);
+    border-radius: 999px;
+    transition: var(--transition-fluide);
+}
+
+progress::-moz-progress-bar {
+    background-color: var(--couleur-secondaire);
+    border-radius: 999px;
+}
+
+.liste-interets {
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.5rem;
+    color: var(--couleur-texte-leger);
+}
+
+/* ==========================================================================
+   Page Contact (contact.html)
+   ========================================================================== */
+.conteneur-contact {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.formulaire-section,
+.coordonnees-section {
+    background-color: var(--couleur-surface);
+    border-radius: var(--rayon-bordure);
+    padding: 1.75rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.champ {
+    margin-bottom: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.champ label {
+    font-weight: 600;
+    color: var(--couleur-texte);
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--couleur-texte);
+    transition: var(--transition-fluide);
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+    outline: none;
+    border-color: var(--couleur-secondaire);
+    box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+}
+
+.liste-coordonnees {
+    list-style: none;
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.liste-coordonnees a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Pied de page
+   ========================================================================== */
+footer {
+    background-color: var(--couleur-primaire);
+    color: var(--couleur-surface);
+    text-align: center;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+
+footer a {
+    color: #93c5fd;
+}
+
+footer a:hover {
+    color: var(--couleur-surface);
+    text-decoration: underline;
+}
+
+/* ==========================================================================
+   Adaptabilité mobile (Responsive <= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .conteneur-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .presentation {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+
+    /* Les 3 cartes passent l'une sous l'autre sur mobile */
+    .grille-cartes {
+        grid-template-columns: 1fr;
+    }
+
+    .conteneur-contact {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
